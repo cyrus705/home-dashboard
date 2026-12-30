@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="家居資訊屏" />
+<link rel="icon" href="data:," />
+<title>iPad mini 家居資訊屏</title>
+<style>
+  * { -webkit-box-sizing: border-box; box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; color: #f2f2f2; }
+  body {
+    font-family: "PingFang HK", "PingFang TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    padding: 10px 16px 6px 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  body.dim { color: #9a9a9a; }
+  body.dim .eta-min, body.dim #clock, body.dim #temp { color: #b8b8b8 !important; }
+  .clear:after { content: ""; display: table; clear: both; }
+
+  /* ---------- top: clock + weather ---------- */
+  #top { border-bottom: 2px solid #2c2c2c; padding-bottom: 6px; }
+  #clockbox { float: left; width: 42%; }
+  #clock { font-size: 60px; line-height: 1; font-weight: 200; letter-spacing: 1px; color: #fff; }
+  #clock .sec { font-size: 26px; color: #8e8e93; font-weight: 300; }
+  #dateline { font-size: 23px; color: #ffd60a; margin-top: 4px; font-weight: 500; }
+  #lunarline { font-size: 17px; color: #d1d1d6; margin-top: 2px; line-height: 1.35; }
+  #lunarline .hol { color: #ff9f0a; }
+  #weatherbox { float: right; width: 56%; text-align: right; }
+  #tempwrap { font-size: 24px; color: #aeaeb2; }
+  #temp { font-size: 54px; line-height: 1; font-weight: 200; color: #fff; }
+  #tempunit { font-size: 32px; color: #aeaeb2; }
+  #wxcond { font-size: 22px; color: #64d2ff; font-weight: 500; margin-left: 10px; }
+  #wxdetail { font-size: 18px; color: #d1d1d6; margin-top: 5px; line-height: 1.4; }
+  #wxdetail b { color: #fff; font-weight: 600; }
+  #forecast { font-size: 17px; color: #aeaeb2; margin-top: 2px; line-height: 1.4; }
+  #forecast b { color: #ffd60a; font-weight: 600; }
+  #warning {
+    display: none; background: #5c1a1a; border: 1px solid #ff453a; color: #ffd7d4;
+    font-size: 21px; font-weight: 600; padding: 7px 14px; margin-top: 8px;
+    -webkit-border-radius: 10px; border-radius: 10px; line-height: 1.4;
+  }
+
+  /* ---------- bus columns ---------- */
+  #bus { margin-top: 6px; }
+  .col { float: left; width: 49.2%; }
+  .col.right { float: right; }
+  .stopname { font-size: 23px; font-weight: 700; color: #fff; padding: 0 2px 5px 2px; }
+  .stopname .sub { font-size: 16px; font-weight: 400; color: #8e8e93; margin-left: 8px; }
+  .row {
+    background: #141416; border: 1px solid #2c2c2e;
+    -webkit-border-radius: 12px; border-radius: 12px;
+    padding: 6px 10px; margin-bottom: 5px; min-height: 58px;
+  }
+  .route {
+    float: left; width: 84px; text-align: center;
+    font-size: 28px; font-weight: 800; line-height: 45px; height: 45px;
+    -webkit-border-radius: 9px; border-radius: 9px; color: #fff;
+    background: #0a4d8c;
+  }
+  .route.ctb { background: #b3540a; }
+  .dest {
+    float: left; width: 106px; padding: 2px 4px 0 10px;
+    font-size: 17px; line-height: 1.3; color: #e5e5ea; font-weight: 600;
+  }
+  .dest .co { display: block; font-size: 13px; color: #8e8e93; font-weight: 400; margin-top: 2px; }
+  .etas { float: right; text-align: right; }
+  .eta {
+    display: inline-block; vertical-align: top; width: 82px; text-align: center;
+    border-left: 1px solid #2c2c2e; padding: 0 2px;
+  }
+  .eta:first-child { border-left: none; }
+  .eta-min { display: block; font-size: 28px; font-weight: 700; line-height: 1.15; color: #30d158; }
+  .eta-min small { font-size: 16px; font-weight: 500; }
+  .eta-min.soon { color: #ff453a; }
+  .eta-min.near { color: #ffd60a; }
+  .eta-time { display: block; font-size: 15px; color: #aeaeb2; margin-top: 1px; }
+  .eta-rmk { display: block; font-size: 12px; color: #8e8e93; }
+  .nodata { font-size: 20px; color: #8e8e93; line-height: 45px; padding-right: 8px; }
+  .loading { font-size: 18px; color: #636366; line-height: 45px; padding-right: 8px; }
+
+  /* ---------- MTR + stocks (under Verbena column) ---------- */
+  .panel {
+    background: #101012; border: 1px solid #2c2c2e;
+    -webkit-border-radius: 12px; border-radius: 12px;
+    padding: 6px 12px; margin-bottom: 5px;
+  }
+  .panel h2 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .panel h2 .sub { font-size: 14px; font-weight: 400; color: #8e8e93; margin-left: 8px; }
+  .ok { color: #30d158; font-weight: 700; }
+  .bad { color: #ff453a; font-weight: 700; }
+  #mtr-body { font-size: 17px; line-height: 1.4; color: #e5e5ea; }
+  #mtr-body b { color: #64d2ff; font-weight: 600; }
+  #mtr-body .min { font-weight: 700; color: #fff; }
+  .stockline { font-size: 19px; line-height: 1.4; color: #e5e5ea; }
+  .stockline .nm { display: inline-block; width: 48px; color: #aeaeb2; font-size: 17px; }
+  .stockline .px { font-weight: 700; color: #fff; }
+  .up { color: #ff453a; font-weight: 700; }
+  .down { color: #30d158; font-weight: 700; }
+  .flat { color: #aeaeb2; font-weight: 700; }
+
+  /* ---------- news strip ---------- */
+  #news {
+    margin-top: 2px; border-top: 1px solid #2c2c2c; padding-top: 6px;
+  }
+  #news h2 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  #news h2 .sub { font-size: 14px; font-weight: 400; color: #8e8e93; margin-left: 8px; }
+  .newsitem {
+    float: left; width: 49.2%; font-size: 16px; line-height: 1.35; color: #d1d1d6;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 14px;
+  }
+  .newsitem:nth-child(even) { float: right; padding-right: 0; }
+  .newsitem .t { color: #64d2ff; font-size: 15px; margin-right: 7px; }
+
+  /* ---------- footer ---------- */
+  #footer {
+    margin-top: 6px; padding-top: 6px; border-top: 1px solid #2c2c2c;
+    font-size: 13px; color: #8e8e93; line-height: 1.5;
+  }
+  #status { color: #aeaeb2; }
+  #footer .btns { float: right; }
+  #footer button {
+    font-family: inherit; font-size: 15px; color: #64d2ff;
+    background: #1c1c1e; border: 1px solid #3a3a3c;
+    -webkit-border-radius: 8px; border-radius: 8px;
+    padding: 6px 14px; margin-left: 8px; min-height: 36px; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+  }
+  #hint { clear: both; padding-top: 3px; }
+
+  /* ---------- portrait / phone ---------- */
+  @media (max-width: 760px) {
+    body { padding: 12px 12px 16px 12px; }
+    #clockbox, #weatherbox { float: none; width: 100%; }
+    #weatherbox { text-align: left; margin-top: 10px; }
+    #clock { font-size: 62px; }
+    #temp { font-size: 56px; }
+    .col, .col.right { float: none; width: 100%; }
+    .col.right { margin-top: 14px; }
+    .dest { width: 94px; font-size: 16px; }
+    .eta { width: 70px; }
+    .eta-min { font-size: 27px; }
+    .route { width: 72px; font-size: 27px; }
+    .newsitem, .newsitem:nth-child(even) { float: none; width: 100%; white-space: normal; padding-right: 0; }
+    #footer .btns { float: none; display: block; margin-top: 8px; }
+    #footer button { margin: 0 8px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="top" class="clear">
+  <div id="clockbox">
+    <div id="clock">--:--<span class="sec">:--</span></div>
+    <div id="dateline">載入中…</div>
+    <div id="lunarline"></div>
+  </div>
+  <div id="weatherbox">
+    <div id="tempwrap">將軍澳 <span id="temp">--</span><span id="tempunit">°C</span><span id="wxcond"></span></div>
+    <div id="wxdetail">天氣載入中…</div>
+    <div id="forecast"></div>
+  </div>
+  <div id="warning"></div>
+</div>
+
+<div id="bus" class="clear">
+  <div class="col" id="col-verbena">
+    <div class="stopname">茵怡花園<span class="sub">往市區方向</span></div>
+    <div id="rows-verbena"></div>
+    <div class="panel" id="mtr-panel">
+      <h2>港鐵將軍澳綫<span class="sub">將軍澳站</span> <span id="mtr-status"></span></h2>
+      <div id="mtr-body">載入中…</div>
+    </div>
+    <div class="panel" id="stock-panel">
+      <h2>美股<span class="sub">紅升綠跌</span> <span class="sub" id="stock-note"></span></h2>
+      <div id="stock-body"><div class="stockline">載入中…</div></div>
+    </div>
+  </div>
+  <div class="col right" id="col-interchange">
+    <div class="stopname">將軍澳隧道轉車站<span class="sub">往市區方向</span></div>
+    <div id="rows-interchange"></div>
+  </div>
+</div>
+
+<div id="news" class="clear">
+  <h2>即時新聞<span class="sub">香港電台 · 本地</span></h2>
+  <div id="news-list"><div class="newsitem">載入中…</div></div>
+</div>
+
+<div id="footer" class="clear">
+  <span id="status">巴士及港鐵每 30 秒自動更新</span>
+  <span class="btns">
+    <button type="button" id="btn-refresh">立即更新</button>
+    <button type="button" id="btn-dim">夜間調暗</button>
+  </span>
+  <div id="hint">Safari 分享 →「加入主畫面」全屏開啟；自動鎖定揀「永不」，長插電。來源：天文台、環保署、九巴、城巴、港鐵、港台、CNBC。</div>
+</div>
+
+<script>
+/* ES5 only: iPad mini 1 / iOS 9.3.5 Safari. No fetch, no arrow functions. */
+var ROUTES = [
+  { group: "verbena",     route: "98S",  co: "KMB", stop: "4D30DF225016CBB0" },
+  { group: "verbena",     route: "98D",  co: "KMB", stop: "6AE5EC17DAE4E646" },
+  { group: "verbena",     route: "798",  co: "CTB", stop: "001760" },
+  { group: "interchange", route: "98S",  co: "KMB", stop: "E0BAA3364D0CE860" },
+  { group: "interchange", route: "98D",  co: "KMB", stop: "9762FC524B26C4A7" },
+  { group: "interchange", route: "798",  co: "CTB", stop: "003589" },
+  { group: "interchange", route: "296C", co: "KMB", stop: "E0BAA3364D0CE860" },
+  { group: "interchange", route: "793",  co: "CTB", stop: "003589" }
+];
+var WEEK = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+var WX_ICON = {
+  "50": "天晴", "51": "間有陽光", "52": "短暫陽光", "53": "間有陽光有驟雨",
+  "54": "驟雨", "60": "多雲", "61": "密雲", "62": "微雨", "63": "雨",
+  "64": "大雨", "65": "雷暴", "70": "天晴", "71": "天晴", "72": "天晴",
+  "73": "天晴", "74": "天晴有驟雨", "75": "多雲", "76": "密雲", "77": "天色良好",
+  "80": "大風", "81": "乾燥", "82": "潮濕", "83": "霧", "84": "薄霧",
+  "85": "煙霞", "90": "酷熱", "91": "溫暖", "92": "清涼", "93": "寒冷", "94": "潮濕"
+};
+/* Lunar month start dates from Hong Kong Observatory calendar tables (2026-2030). */
+var LUNAR_STARTS = [[20260119,"臘月"],[20260217,"正月"],[20260319,"二月"],[20260417,"三月"],[20260517,"四月"],[20260615,"五月"],[20260714,"六月"],[20260813,"七月"],[20260911,"八月"],[20261010,"九月"],[20261109,"十月"],[20261209,"冬月"],[20270108,"臘月"],[20270206,"正月"],[20270308,"二月"],[20270407,"三月"],[20270506,"四月"],[20270605,"五月"],[20270704,"六月"],[20270802,"七月"],[20270901,"八月"],[20270930,"九月"],[20271029,"十月"],[20271128,"冬月"],[20271228,"臘月"],[20280126,"正月"],[20280225,"二月"],[20280326,"三月"],[20280425,"四月"],[20280524,"五月"],[20280623,"閏五月"],[20280722,"六月"],[20280820,"七月"],[20280919,"八月"],[20281018,"九月"],[20281116,"十月"],[20281216,"冬月"],[20290115,"臘月"],[20290213,"正月"],[20290315,"二月"],[20290414,"三月"],[20290513,"四月"],[20290612,"五月"],[20290711,"六月"],[20290810,"七月"],[20290908,"八月"],[20291008,"九月"],[20291106,"十月"],[20291205,"冬月"],[20300104,"臘月"],[20300203,"正月"],[20300304,"二月"],[20300403,"三月"],[20300502,"四月"],[20300601,"五月"],[20300701,"六月"],[20300730,"七月"],[20300829,"八月"],[20300927,"九月"],[20301027,"十月"],[20301125,"冬月"],[20301225,"臘月"]];
+var LUNAR_YEAR = { "2025": "乙巳蛇年", "2026": "丙午馬年", "2027": "丁未羊年",
+                   "2028": "戊申猴年", "2029": "己酉雞年", "2030": "庚戌狗年" };
+var LUNAR_DAY = ["", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
+  "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
+  "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"];
+/* Hong Kong general holidays 2027 (GovHK gazetted list), plus year-end anchors. */
+var HOLIDAYS = [
+  [20261225, "聖誕節"], [20261226, "聖誕節後第一個周日"],
+  [20270101, "一月一日"], [20270206, "農曆年初一"], [20270208, "農曆年初三"],
+  [20270209, "農曆年初四"], [20270326, "耶穌受難節"], [20270327, "耶穌受難節翌日"],
+  [20270329, "復活節星期一"], [20270405, "清明節"], [20270501, "勞動節"],
+  [20270513, "佛誕"], [20270609, "端午節"], [20270701, "香港特別行政區成立紀念日"],
+  [20270916, "中秋節翌日"], [20271001, "國慶日"], [20271008, "重陽節"],
+  [20271225, "聖誕節"], [20271227, "聖誕節後第一個周日"], [20280101, "一月一日"]
+];
+var MTR_DEST = { "NOP": "北角", "POA": "寶琳", "LHP": "康城", "TKO": "將軍澳",
+                 "YAT": "油塘", "QUB": "鰂魚涌", "TIK": "調景嶺", "HAH": "坑口" };
+var AQHI_RISK = { "Low": "低", "Moderate": "中", "High": "高", "Very High": "甚高", "Serious": "嚴重" };
+
+function $(id) { return document.getElementById(id); }
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function getJSON(url, ok, fail) {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", url, true);
+  try { xhr.timeout = 15000; } catch (e) {}
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    if (xhr.status >= 200 && xhr.status < 300) {
+      try { ok(JSON.parse(xhr.responseText)); }
+      catch (e2) { if (fail) { fail(); } }
+    } else if (fail) { fail(); }
+  };
+  xhr.onerror = function () { if (fail) { fail(); } };
+  try { xhr.ontimeout = function () { if (fail) { fail(); } }; } catch (e3) {}
+  xhr.send();
+}
+/* Parse "2026-12-30T17:06:31+08:00" without relying on old Safari Date.parse. */
+function parseISO(s) {
+  if (!s) { return null; }
+  var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?([+-]\d{2}):?(\d{2})?/);
+  if (!m) {
+    var d = new Date(s);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  var offsetMin = parseInt(m[7], 10) * 60 + (m[8] ? parseInt(m[8], 10) : 0);
+  var utc = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], m[6] ? +m[6] : 0) - offsetMin * 60000;
+  return new Date(utc);
+}
+function hhmm(d) { return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+function dayKey(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+function keyToUTC(k) { return Date.UTC(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100); }
+
+/* ---------------- clock, lunar, holiday ---------------- */
+function lunarText(now) {
+  var today = dayKey(now), i, cur = null, yearStart = null;
+  for (i = 0; i < LUNAR_STARTS.length; i++) {
+    if (LUNAR_STARTS[i][0] > today) { break; }
+    cur = LUNAR_STARTS[i];
+    if (cur[1] === "正月") { yearStart = cur[0]; }
+  }
+  if (!cur) { return ""; }
+  var dayNum = Math.round((keyToUTC(today) - keyToUTC(cur[0])) / 86400000) + 1;
+  if (dayNum < 1 || dayNum > 30) { return ""; }
+  var yearLabel = "";
+  if (yearStart) { yearLabel = LUNAR_YEAR[String(Math.floor(yearStart / 10000))] || ""; }
+  else { yearLabel = LUNAR_YEAR["2025"]; }
+  return "農曆" + cur[1] + LUNAR_DAY[dayNum] + (yearLabel ? " · " + yearLabel : "");
+}
+function holidayText(now) {
+  var today = dayKey(now), i, diff;
+  for (i = 0; i < HOLIDAYS.length; i++) {
+    if (HOLIDAYS[i][0] < today) { continue; }
+    diff = Math.round((keyToUTC(HOLIDAYS[i][0]) - keyToUTC(today)) / 86400000);
+    if (diff === 0) { return "今日公眾假期：" + HOLIDAYS[i][1]; }
+    var m = Math.floor(HOLIDAYS[i][0] / 100) % 100, d = HOLIDAYS[i][0] % 100;
+    if (diff === 1) { return "明日公眾假期：" + HOLIDAYS[i][1] + "（" + m + "月" + d + "日）"; }
+    return "下一個公眾假期：" + HOLIDAYS[i][1] + "（" + m + "月" + d + "日）· 仲有 " + diff + " 日";
+  }
+  return "";
+}
+var lastDateKey = 0;
+function tickClock() {
+  var now = new Date();
+  $("clock").innerHTML = pad(now.getHours()) + ":" + pad(now.getMinutes()) +
+    '<span class="sec">:' + pad(now.getSeconds()) + "</span>";
+  if (dayKey(now) !== lastDateKey) {
+    lastDateKey = dayKey(now);
+    $("dateline").textContent = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" +
+      now.getDate() + "日 " + WEEK[now.getDay()];
+    var lunar = lunarText(now), hol = holidayText(now);
+    $("lunarline").innerHTML = esc(lunar) +
+      (lunar && hol ? "<br />" : "") +
+      (hol ? '<span class="hol">' + esc(hol) + "</span>" : "");
+  }
+}
+
+/* ---------------- weather + AQHI ---------------- */
+var aqhiText = "";
+function findPlace(list, names) {
+  if (!list) { return null; }
+  var i, j;
+  for (j = 0; j < names.length; j++) {
+    for (i = 0; i < list.length; i++) {
+      if (list[i].place === names[j]) { return list[i]; }
+    }
+  }
+  return null;
+}
+function renderWxDetail(parts) {
+  var all = parts.slice(0);
+  if (aqhiText) { all.push(aqhiText); }
+  $("wxdetail").innerHTML = all.length ? all.join("　") : "天氣資料暫缺";
+}
+var wxParts = [];
+function loadWeather() {
+  var bust = "&_=" + new Date().getTime();
+  getJSON("https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc" + bust,
+    function (d) {
+      var temp = d.temperature ? findPlace(d.temperature.data, ["將軍澳", "西貢"]) : null;
+      var rain = d.rainfall ? findPlace(d.rainfall.data, ["西貢"]) : null;
+      var hum = d.humidity && d.humidity.data && d.humidity.data.length ? d.humidity.data[0] : null;
+      var uv = d.uvindex && d.uvindex.data && d.uvindex.data.length ? d.uvindex.data[0] : null;
+      if (temp) { $("temp").textContent = temp.value; }
+      if (d.icon && d.icon.length && WX_ICON[String(d.icon[0])]) {
+        $("wxcond").textContent = WX_ICON[String(d.icon[0])];
+      }
+      wxParts = [];
+      if (hum) { wxParts.push("濕度 <b>" + esc(hum.value) + "%</b>"); }
+      if (rain) {
+        wxParts.push("西貢雨量 <b>" + esc(rain.max != null ? rain.max : 0) + " 毫米</b>");
+      }
+      if (uv && uv.value != null && uv.value !== "") {
+        wxParts.push("紫外線 <b>" + esc(uv.value) + (uv.desc ? "（" + esc(uv.desc) + "）" : "") + "</b>");
+      } else {
+        wxParts.push("紫外線 <b>—</b>");
+      }
+      renderWxDetail(wxParts);
+      var warn = d.warningMessage;
+      if (warn && warn.length) {
+        var text = (typeof warn === "string") ? warn : warn.join("；");
+        if (text) {
+          $("warning").textContent = "天氣警告：" + text;
+          $("warning").style.display = "block";
+        } else { $("warning").style.display = "none"; }
+      } else { $("warning").style.display = "none"; }
+    },
+    function () { /* keep last good weather */ });
+
+  getJSON("https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc" + bust,
+    function (d) {
+      if (!d.weatherForecast || !d.weatherForecast.length) { return; }
+      var todayKey = "" + dayKey(new Date());
+      var lines = [], i, f, label;
+      for (i = 0; i < d.weatherForecast.length && lines.length < 2; i++) {
+        f = d.weatherForecast[i];
+        if (f.forecastDate < todayKey) { continue; }
+        label = (f.forecastDate === todayKey) ? "今日" :
+          (lines.length === 0 && i === 0) ? "明日" : (f.week || "");
+        var range = "";
+        if (f.forecastMintemp && f.forecastMaxtemp) {
+          range = f.forecastMintemp.value + "–" + f.forecastMaxtemp.value + "°C";
+        }
+        var desc = f.forecastWeather || "";
+        if (desc.length > 24) { desc = desc.substring(0, 24) + "…"; }
+        lines.push("<b>" + esc(label) + " " + esc(range) + "</b> " + esc(desc) +
+          (f.PSR ? "（降雨" + esc(f.PSR) + "）" : ""));
+      }
+      if (lines.length) { $("forecast").innerHTML = lines.join("<br />"); }
+    },
+    function () { /* keep last good forecast */ });
+
+  getJSON("https://dashboard.data.gov.hk/api/aqhi-individual?format=json&_=" + new Date().getTime(),
+    function (list) {
+      if (!list || !list.length) { return; }
+      var i, item = null;
+      for (i = 0; i < list.length; i++) {
+        if (list[i].station === "Tseung Kwan O") { item = list[i]; break; }
+      }
+      if (!item) { return; }
+      var risk = AQHI_RISK[item.health_risk] || item.health_risk || "";
+      var when = "";
+      var m = String(item.publish_date || "").match(/T(\d{2}):(\d{2})/);
+      if (m) { when = " " + m[1] + ":" + m[2]; }
+      aqhiText = "空氣質素 AQHI <b>" + esc(item.aqhi) + (risk ? "（" + esc(risk) + "）" : "") + "</b>" + when;
+      renderWxDetail(wxParts);
+    },
+    function () { /* keep last AQHI */ });
+}
+
+/* ---------------- buses ---------------- */
+function buildRows() {
+  var html = { verbena: "", interchange: "" }, i, r;
+  for (i = 0; i < ROUTES.length; i++) {
+    r = ROUTES[i];
+    r.id = "eta-" + r.group + "-" + r.route;
+    r.destId = "dest-" + r.group + "-" + r.route;
+    html[r.group] +=
+      '<div class="row clear">' +
+        '<div class="route' + (r.co === "CTB" ? " ctb" : "") + '">' + esc(r.route) + "</div>" +
+        '<div class="dest"><span id="' + r.destId + '">往市區</span>' +
+          '<span class="co">' + (r.co === "CTB" ? "城巴" : "九巴") + "</span></div>" +
+        '<div class="etas" id="' + r.id + '"><span class="loading">載入中…</span></div>' +
+      "</div>";
+  }
+  $("rows-verbena").innerHTML = html.verbena;
+  $("rows-interchange").innerHTML = html.interchange;
+}
+function etaUrl(r) {
+  var bust = "?_=" + new Date().getTime();
+  if (r.co === "CTB") {
+    return "https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/" + r.stop + "/" + r.route + bust;
+  }
+  return "https://data.etabus.gov.hk/v1/transport/kmb/eta/" + r.stop + "/" + r.route + "/1" + bust;
+}
+function renderRoute(r, data) {
+  var box = $(r.id), destEl = $(r.destId);
+  if (!box) { return; }
+  var list = [], i, item, when;
+  if (data && data.length) {
+    for (i = 0; i < data.length; i++) {
+      item = data[i];
+      if (item.dir && item.dir !== "O") { continue; }
+      if (item.dest_tc && destEl) { destEl.textContent = "往" + item.dest_tc; }
+      when = parseISO(item.eta);
+      if (when) { list.push({ when: when, rmk: item.rmk_tc || "" }); }
+    }
+  }
+  list.sort(function (a, b) { return a.when.getTime() - b.when.getTime(); });
+  if (!list.length) {
+    box.innerHTML = '<span class="nodata">未有班次資料</span>';
+    return;
+  }
+  var now = new Date().getTime(), html = "";
+  for (i = 0; i < list.length && i < 3; i++) {
+    var diffMin = Math.round((list[i].when.getTime() - now) / 60000);
+    var label, cls = "";
+    if (diffMin <= 0) { label = "即到"; cls = " soon"; }
+    else if (diffMin < 60) { label = diffMin + "<small> 分</small>"; cls = diffMin <= 5 ? " soon" : (diffMin <= 10 ? " near" : ""); }
+    else { label = Math.floor(diffMin / 60) + "<small> 時 </small>" + pad(diffMin % 60) + "<small> 分</small>"; }
+    var rmk = "";
+    if (list[i].rmk) {
+      rmk = " " + esc(list[i].rmk.indexOf("原定") >= 0 ? "原定" : list[i].rmk);
+    }
+    html += '<span class="eta"><span class="eta-min' + cls + '">' + label + "</span>" +
+      '<span class="eta-time">' + hhmm(list[i].when) + rmk + "</span></span>";
+  }
+  box.innerHTML = html;
+}
+var busPending = 0, busFailed = 0;
+function loadBuses() {
+  busPending = ROUTES.length;
+  busFailed = 0;
+  var i;
+  for (i = 0; i < ROUTES.length; i++) {
+    (function (r) {
+      getJSON(etaUrl(r),
+        function (d) { renderRoute(r, d.data); busDone(); },
+        function () {
+          busFailed++;
+          var box = $(r.id);
+          if (box && box.innerHTML.indexOf("載入中") >= 0) {
+            box.innerHTML = '<span class="nodata">未有班次資料</span>';
+          }
+          busDone();
+        });
+    })(ROUTES[i]);
+  }
+}
+function busDone() {
+  busPending--;
+  if (busPending > 0) { return; }
+  var now = new Date();
+  $("status").textContent = busFailed >= ROUTES.length
+    ? "網絡連接失敗，" + hhmm(now) + " 將於 30 秒後再試"
+    : "巴士及港鐵更新於 " + hhmm(now) + ":" + pad(now.getSeconds()) + " · 每 30 秒自動更新";
+}
+
+/* ---------------- MTR Tseung Kwan O line ---------------- */
+function mtrLine(trains, showDest) {
+  if (!trains || !trains.length) { return "未有班次資料"; }
+  var parts = [], i, t, mins;
+  for (i = 0; i < trains.length && parts.length < 3; i++) {
+    t = trains[i];
+    if (t.valid && t.valid !== "Y") { continue; }
+    mins = parseInt(t.ttnt, 10);
+    var label = isNaN(mins) ? "" : (mins <= 0 ? "即到" : mins + " 分");
+    parts.push((showDest ? esc(MTR_DEST[t.dest] || t.dest) + " " : "") +
+      '<span class="min">' + label + "</span>");
+  }
+  return parts.length ? parts.join(" · ") : "未有班次資料";
+}
+function loadMTR() {
+  getJSON("https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TKL&sta=TKO&_=" + new Date().getTime(),
+    function (d) {
+      var st = $("mtr-status");
+      if (d.isdelay === "Y") { st.innerHTML = '<span class="bad">服務延誤</span>'; }
+      else if (d.status === 1) { st.innerHTML = '<span class="ok">服務正常</span>'; }
+      else { st.innerHTML = '<span class="bad">' + esc(d.message || "服務受阻") + "</span>"; }
+      var data = d.data && d.data["TKL-TKO"];
+      if (!data) { $("mtr-body").textContent = "未有班次資料"; return; }
+      $("mtr-body").innerHTML =
+        "<b>往北角</b>（2 號月台）" + mtrLine(data.DOWN, false) + "<br />" +
+        "<b>往寶琳／康城</b>（1 號月台）" + mtrLine(data.UP, true);
+    },
+    function () { /* keep last MTR info */ });
+}
+
+/* ---------------- US stocks (Dow + Nasdaq) ---------------- */
+function usMarketOpen(now) {
+  /* US Eastern offset with DST rule: EDT (UTC-4) from 2nd Sun of Mar to 1st Sun of Nov. */
+  var y = now.getUTCFullYear();
+  function nthSunday(month, n) {
+    var d = new Date(Date.UTC(y, month, 1));
+    var add = (7 - d.getUTCDay()) % 7 + (n - 1) * 7;
+    return Date.UTC(y, month, 1 + add, 7, 0, 0);
+  }
+  var dstStart = nthSunday(2, 2), dstEnd = nthSunday(10, 1);
+  var t = now.getTime();
+  var offset = (t >= dstStart && t < dstEnd) ? -4 : -5;
+  var et = new Date(t + offset * 3600000);
+  var day = et.getUTCDay(), mins = et.getUTCHours() * 60 + et.getUTCMinutes();
+  return day >= 1 && day <= 5 && mins >= 570 && mins < 960;
+}
+function loadStocks() {
+  getJSON("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=.DJI%7C.IXIC&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json&_=" + new Date().getTime(),
+    function (d) {
+      var quotes = d && d.FormattedQuoteResult && d.FormattedQuoteResult.FormattedQuote;
+      if (!quotes || !quotes.length) { return; }
+      var names = { ".DJI": "道指", ".IXIC": "納指" };
+      var html = "", i, q, chg, cls, arrow, lastDate = "";
+      for (i = 0; i < quotes.length; i++) {
+        q = quotes[i];
+        if (!names[q.symbol]) { continue; }
+        chg = parseFloat(String(q.change).replace(/,/g, ""));
+        if (isNaN(chg) || chg === 0) { cls = "flat"; arrow = "—"; }
+        else if (chg > 0) { cls = "up"; arrow = "▲"; }
+        else { cls = "down"; arrow = "▼"; }
+        var chgText = isNaN(chg) ? esc(q.change) :
+          (chg > 0 ? "+" : "") + chg.toFixed(2);
+        var pct = String(q.change_pct || "");
+        if (pct && pct.charAt(0) !== "-" && pct.charAt(0) !== "+" && chg > 0) { pct = "+" + pct; }
+        html += '<div class="stockline"><span class="nm">' + names[q.symbol] + '</span>' +
+          '<span class="px">' + esc(q.last) + '</span> ' +
+          '<span class="' + cls + '">' + arrow + " " + esc(chgText) + " (" + esc(pct) + ")</span></div>";
+        if (q.last_time) { lastDate = q.last_time; }
+      }
+      if (html) { $("stock-body").innerHTML = html; }
+      var note = "";
+      if (usMarketOpen(new Date())) { note = "交易中"; }
+      else {
+        var m = String(lastDate).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        note = "休市 · 上次收市" + (m ? " " + parseInt(m[2], 10) + "月" + parseInt(m[3], 10) + "日" : "");
+      }
+      $("stock-note").textContent = note;
+    },
+    function () { /* keep last quotes */ });
+}
+
+/* ---------------- news (RTHK via rss2json) ---------------- */
+function loadNews() {
+  /* Exact URL only: extra params make rss2json treat it as a new feed and rate-limit. */
+  getJSON("https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Frthk.hk%2Frthk%2Fnews%2Frss%2Fc_expressnews_clocal.xml",
+    function (d) {
+      if (!d || d.status !== "ok" || !d.items || !d.items.length) { return; }
+      var html = "", i, item, m, when, timeText;
+      var today = dayKey(new Date());
+      for (i = 0; i < d.items.length && i < 4; i++) {
+        item = d.items[i];
+        timeText = "";
+        m = String(item.pubDate || "").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+        if (m) {
+          /* rss2json pubDate is UTC; convert to Hong Kong time. */
+          when = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]));
+          timeText = (dayKey(when) === today) ? hhmm(when) :
+            (when.getMonth() + 1) + "/" + when.getDate() + " " + hhmm(when);
+        }
+        html += '<div class="newsitem"><span class="t">' + esc(timeText) + "</span>" +
+          esc(item.title) + "</div>";
+      }
+      if (html) { $("news-list").innerHTML = html; }
+    },
+    function () { /* keep last headlines */ });
+}
+
+/* ---------------- init ---------------- */
+buildRows();
+tickClock();
+loadWeather();
+loadBuses();
+loadMTR();
+loadStocks();
+loadNews();
+setInterval(tickClock, 1000);
+setInterval(function () { loadBuses(); loadMTR(); }, 30000);
+setInterval(loadStocks, 300000);
+setInterval(function () { loadWeather(); loadNews(); }, 600000);
+$("btn-refresh").onclick = function () {
+  loadBuses(); loadMTR(); loadWeather(); loadStocks(); loadNews();
+};
+$("btn-dim").onclick = function () {
+  var dim = document.body.className.indexOf("dim") >= 0;
+  document.body.className = dim ? "" : "dim";
+  this.textContent = dim ? "夜間調暗" : "回復光亮";
+};
+</script>
+</body>
+</html>
