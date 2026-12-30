@@ -24,20 +24,20 @@
   body.dim .eta-min, body.dim #clock, body.dim #temp { color: #b8b8b8 !important; }
   .clear:after { content: ""; display: table; clear: both; }
 
-  /* ---------- top: clock + weather ---------- */
-  #top { border-bottom: 2px solid #2c2c2c; padding-bottom: 6px; }
-  #clockbox { float: left; width: 42%; }
-  #clock { font-size: 68px; line-height: 1; font-weight: 200; letter-spacing: 1px; color: #fff; }
-  #clock .sec { font-size: 28px; color: #8e8e93; font-weight: 300; }
-  #dateline { font-size: 24px; color: #ffd60a; margin-top: 5px; font-weight: 500; }
-  #weatherbox { float: right; width: 56%; text-align: right; }
-  #tempwrap { font-size: 24px; color: #aeaeb2; }
-  #temp { font-size: 62px; line-height: 1; font-weight: 200; color: #fff; }
-  #tempunit { font-size: 32px; color: #aeaeb2; }
-  #wxcond { font-size: 22px; color: #64d2ff; font-weight: 500; margin-left: 10px; }
-  #wxdetail { font-size: 18px; color: #d1d1d6; margin-top: 5px; line-height: 1.4; }
+  /* ---------- top third: clock + date + temperature, extra large ---------- */
+  #top { border-bottom: 2px solid #2c2c2c; padding: 6px 0 12px 0; }
+  #clockbox { float: left; width: 52%; }
+  #clock { font-size: 148px; line-height: 1; font-weight: 200; letter-spacing: 1px; color: #fff; }
+  #clock .sec { font-size: 56px; color: #8e8e93; font-weight: 300; }
+  #dateline { font-size: 38px; line-height: 1.25; color: #ffd60a; margin-top: 8px; font-weight: 500; }
+  #weatherbox { float: right; width: 47%; text-align: right; }
+  #tempwrap { font-size: 30px; color: #aeaeb2; }
+  #temp { font-size: 138px; line-height: 1; font-weight: 200; color: #fff; }
+  #tempunit { font-size: 54px; color: #aeaeb2; }
+  #wxcond { display: block; font-size: 32px; color: #64d2ff; font-weight: 500; margin-top: 4px; }
+  #wxdetail { font-size: 22px; color: #d1d1d6; margin-top: 6px; line-height: 1.4; }
   #wxdetail b { color: #fff; font-weight: 600; }
-  #forecast { font-size: 17px; color: #aeaeb2; margin-top: 2px; line-height: 1.4; }
+  #forecast { font-size: 20px; color: #aeaeb2; margin-top: 2px; line-height: 1.4; }
   #forecast b { color: #ffd60a; font-weight: 600; }
   #warning {
     display: none; background: #5c1a1a; border: 1px solid #ff453a; color: #ffd7d4;
@@ -45,59 +45,69 @@
     -webkit-border-radius: 10px; border-radius: 10px; line-height: 1.4;
   }
 
-  /* ---------- main columns: buses left, stocks right ---------- */
-  #main { margin-top: 8px; }
-  .col { float: left; width: 57%; }
-  .col.right { float: right; width: 41%; }
-  .stopname { font-size: 24px; font-weight: 700; color: #fff; padding: 0 2px 6px 2px; }
-  .stopname.second { margin-top: 12px; }
+  /* ---------- bus columns: Verbena Heights left, interchange right ---------- */
+  #main { margin-top: 10px; }
+  .col { float: left; width: 49%; }
+  .col.right { float: right; width: 49%; }
+  .stopname { font-size: 26px; font-weight: 700; color: #fff; padding: 0 2px 7px 2px; }
   .stopname .sub { font-size: 16px; font-weight: 400; color: #8e8e93; margin-left: 8px; }
   .row {
     background: #141416; border: 1px solid #2c2c2e;
     -webkit-border-radius: 12px; border-radius: 12px;
-    padding: 8px 12px; margin-bottom: 6px; min-height: 64px;
+    padding: 7px 10px; margin-bottom: 6px; min-height: 60px;
   }
   .route {
-    float: left; width: 92px; text-align: center;
-    font-size: 30px; font-weight: 800; line-height: 48px; height: 48px;
+    float: left; width: 80px; text-align: center;
+    font-size: 28px; font-weight: 800; line-height: 46px; height: 46px;
     -webkit-border-radius: 9px; border-radius: 9px; color: #fff;
     background: #0a4d8c;
   }
   .route.ctb { background: #b3540a; }
   .dest {
-    float: left; width: 128px; padding: 2px 4px 0 12px;
-    font-size: 19px; line-height: 1.3; color: #e5e5ea; font-weight: 600;
+    float: left; width: 122px; padding: 2px 2px 0 10px;
+    font-size: 18px; line-height: 1.3; color: #e5e5ea; font-weight: 600;
   }
-  .dest .co { display: block; font-size: 14px; color: #8e8e93; font-weight: 400; margin-top: 2px; }
+  .dest .co { display: block; font-size: 13px; color: #8e8e93; font-weight: 400; margin-top: 2px; }
   .etas { float: right; text-align: right; }
   .eta {
-    display: inline-block; vertical-align: top; width: 92px; text-align: center;
+    display: inline-block; vertical-align: top; width: 80px; text-align: center;
     border-left: 1px solid #2c2c2e; padding: 0 2px;
   }
   .eta:first-child { border-left: none; }
-  .eta-min { display: block; font-size: 32px; font-weight: 700; line-height: 1.15; color: #30d158; }
-  .eta-min small { font-size: 17px; font-weight: 500; }
+  .eta-min { display: block; font-size: 30px; font-weight: 700; line-height: 1.12; color: #30d158; }
+  .eta-min small { font-size: 16px; font-weight: 500; }
   .eta-min.soon { color: #ff453a; }
   .eta-min.near { color: #ffd60a; }
-  .eta-time { display: block; font-size: 16px; color: #aeaeb2; margin-top: 1px; }
+  .eta-time { display: block; font-size: 15px; color: #aeaeb2; margin-top: 1px; }
   .eta-rmk { display: block; font-size: 12px; color: #8e8e93; }
-  .nodata { font-size: 20px; color: #8e8e93; line-height: 45px; padding-right: 8px; }
-  .loading { font-size: 18px; color: #636366; line-height: 45px; padding-right: 8px; }
+  .nodata { font-size: 19px; color: #8e8e93; line-height: 44px; padding-right: 6px; }
+  .loading { font-size: 17px; color: #636366; line-height: 44px; padding-right: 6px; }
+  /* Only 3 routes on the left vs 5 on the right: taller rows so both columns end level. */
+  #col-verbena .row { padding: 14px 12px; min-height: 98px; margin-bottom: 8px; }
+  #col-verbena .route { width: 92px; font-size: 34px; line-height: 68px; height: 68px; }
+  #col-verbena .dest { width: 116px; padding-top: 8px; font-size: 21px; }
+  #col-verbena .dest .co { font-size: 15px; margin-top: 4px; }
+  #col-verbena .eta { width: 84px; padding-top: 4px; }
+  #col-verbena .eta-min { font-size: 40px; }
+  #col-verbena .eta-min small { font-size: 19px; }
+  #col-verbena .eta-time { font-size: 17px; margin-top: 3px; }
+  #col-verbena .nodata, #col-verbena .loading { line-height: 66px; }
 
-  /* ---------- US stocks (right column) ---------- */
+  /* ---------- US stocks: full-width strip below the buses ---------- */
+  #stocks { margin-top: 4px; }
   .panel {
     background: #101012; border: 1px solid #2c2c2e;
     -webkit-border-radius: 12px; border-radius: 12px;
-    padding: 14px 18px;
+    padding: 10px 18px 12px 18px;
   }
-  .panel h2 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .panel h2 { font-size: 21px; font-weight: 700; color: #fff; margin-bottom: 2px; }
   .panel h2 .sub { font-size: 15px; font-weight: 400; color: #8e8e93; margin-left: 8px; }
   #stock-body { font-size: 20px; color: #aeaeb2; }
-  .stockblock { padding: 14px 0; border-top: 1px solid #232325; }
-  .stockblock:first-child { border-top: none; padding-top: 6px; }
-  .stockname { font-size: 20px; color: #aeaeb2; font-weight: 600; }
-  .stockpx { font-size: 52px; line-height: 1.15; font-weight: 200; color: #fff; }
-  .stockchg { font-size: 24px; margin-top: 2px; }
+  .stockblock { float: left; width: 50%; padding: 2px 0; }
+  .stockblock + .stockblock { border-left: 1px solid #232325; padding-left: 22px; }
+  .stockname { display: inline; font-size: 21px; color: #aeaeb2; font-weight: 600; margin-right: 14px; }
+  .stockpx { display: inline; font-size: 48px; line-height: 1.15; font-weight: 200; color: #fff; }
+  .stockchg { display: inline; font-size: 23px; margin-left: 14px; }
   .up { color: #ff453a; font-weight: 700; }
   .down { color: #30d158; font-weight: 700; }
   .flat { color: #aeaeb2; font-weight: 700; }
@@ -209,32 +219,48 @@
 
   /* ---------- landscape iPad (short screen): compact so both columns fit one screen ---------- */
   @media (min-width: 761px) and (max-height: 860px) {
-    body { padding-top: 8px; }
-    #top { padding-bottom: 4px; }
-    #clock { font-size: 62px; }
-    #temp { font-size: 56px; }
+    body { padding-top: 6px; }
+    /* Top band stays roughly a third of the 768px-tall landscape screen. */
+    #top { padding: 4px 0 10px 0; }
+    #clock { font-size: 140px; }
+    #clock .sec { font-size: 52px; }
+    #dateline { font-size: 35px; margin-top: 6px; }
+    #tempwrap { font-size: 27px; }
+    #temp { font-size: 128px; }
+    #tempunit { font-size: 50px; }
+    #wxcond { font-size: 29px; margin-top: 2px; }
+    #wxdetail { font-size: 20px; margin-top: 4px; }
+    #forecast { font-size: 18px; }
     #warning { font-size: 18px; padding: 5px 12px; margin-top: 6px; }
-    #main { margin-top: 5px; }
-    .stopname { font-size: 21px; padding-bottom: 4px; }
-    .stopname.second { margin-top: 8px; }
+    #main { margin-top: 8px; }
+    .stopname { font-size: 23px; padding-bottom: 5px; }
     .stopname .sub { font-size: 14px; }
-    .row { padding: 5px 10px; margin-bottom: 5px; min-height: 54px; }
-    .route { width: 84px; font-size: 26px; line-height: 42px; height: 42px; }
-    .dest { width: 112px; padding-top: 1px; font-size: 16px; line-height: 1.25; }
+    .row { padding: 5px 9px; margin-bottom: 5px; min-height: 52px; }
+    .route { width: 76px; font-size: 26px; line-height: 41px; height: 41px; }
+    .dest { width: 116px; padding-left: 9px; padding-top: 1px; font-size: 16px; line-height: 1.25; }
     .dest .co { font-size: 12px; margin-top: 1px; }
-    .eta { width: 84px; }
+    .eta { width: 78px; }
     .eta-min { font-size: 27px; line-height: 1.1; }
     .eta-min small { font-size: 15px; }
     .eta-time { font-size: 14px; margin-top: 0; }
-    .nodata { font-size: 18px; line-height: 42px; }
-    .loading { font-size: 17px; line-height: 42px; }
-    .panel { padding: 10px 16px; }
-    .panel h2 { font-size: 20px; margin-bottom: 4px; }
+    .nodata { font-size: 17px; line-height: 40px; }
+    .loading { font-size: 16px; line-height: 40px; }
+    #col-verbena .row { padding: 11px 11px; min-height: 86px; margin-bottom: 7px; }
+    #col-verbena .route { width: 88px; font-size: 32px; line-height: 62px; height: 62px; }
+    #col-verbena .dest { width: 110px; padding-top: 6px; font-size: 20px; }
+    #col-verbena .dest .co { font-size: 14px; margin-top: 3px; }
+    #col-verbena .eta { width: 80px; padding-top: 3px; }
+    #col-verbena .eta-min { font-size: 37px; }
+    #col-verbena .eta-min small { font-size: 18px; }
+    #col-verbena .eta-time { font-size: 16px; margin-top: 2px; }
+    #col-verbena .nodata, #col-verbena .loading { line-height: 60px; }
+    #stocks { margin-top: 2px; }
+    .panel { padding: 8px 16px 9px 16px; }
+    .panel h2 { font-size: 19px; margin-bottom: 0; }
     .panel h2 .sub { font-size: 14px; }
-    .stockblock { padding: 10px 0; }
-    .stockname { font-size: 18px; }
-    .stockpx { font-size: 44px; }
-    .stockchg { font-size: 21px; }
+    .stockname { font-size: 19px; margin-right: 12px; }
+    .stockpx { font-size: 43px; }
+    .stockchg { font-size: 21px; margin-left: 12px; }
     #footer { margin-top: 5px; padding-top: 5px; }
     .set-panel { margin-top: 12px; padding: 14px 20px 12px 20px; max-height: calc(100% - 24px); }
     .set-panel h2 { font-size: 22px; }
@@ -249,18 +275,31 @@
   }
 
   /* ---------- portrait / phone ---------- */
-  @media (max-width: 760px) {
+  @media (max-width: 800px) {
     body { padding: 12px 12px 16px 12px; }
     #clockbox, #weatherbox { float: none; width: 100%; }
-    #weatherbox { text-align: left; margin-top: 10px; }
-    #clock { font-size: 62px; }
-    #temp { font-size: 56px; }
+    #weatherbox { text-align: left; margin-top: 12px; }
+    #clock { font-size: 88px; }
+    #clock .sec { font-size: 36px; }
+    #dateline { font-size: 27px; }
+    #tempwrap { font-size: 22px; }
+    #temp { font-size: 80px; }
+    #tempunit { font-size: 36px; }
+    #wxcond { display: inline; font-size: 24px; margin: 0 0 0 10px; }
     .col, .col.right { float: none; width: 100%; }
-    .col.right { margin-top: 14px; }
-    .dest { width: 94px; font-size: 16px; }
-    .eta { width: 70px; }
-    .eta-min { font-size: 27px; }
-    .route { width: 72px; font-size: 27px; }
+    .col.right { margin-top: 16px; }
+    .dest, #col-verbena .dest { width: 82px; font-size: 15px; padding-top: 2px; }
+    .eta, #col-verbena .eta { width: 62px; padding-top: 0; }
+    .eta-min, #col-verbena .eta-min { font-size: 24px; }
+    .eta-min small, #col-verbena .eta-min small { font-size: 14px; }
+    .eta-time, #col-verbena .eta-time { font-size: 13px; margin-top: 1px; }
+    .route, #col-verbena .route { width: 68px; font-size: 24px; line-height: 42px; height: 42px; }
+    .row, #col-verbena .row { padding: 6px 8px; min-height: 54px; margin-bottom: 6px; }
+    #col-verbena .nodata, #col-verbena .loading { line-height: 42px; }
+    .stockblock + .stockblock { padding-left: 14px; }
+    .stockname { display: block; font-size: 17px; margin-right: 0; }
+    .stockpx { display: block; font-size: 31px; }
+    .stockchg { display: block; font-size: 16px; margin-left: 0; }
     #footer .btns { float: none; display: block; margin-top: 8px; }
     #footer button { margin: 0 8px 0 0; }
     #bo-clock { font-size: 62px; }
@@ -290,17 +329,20 @@
 </div>
 
 <div id="main" class="clear">
-  <div class="col" id="col-bus">
+  <div class="col" id="col-verbena">
     <div class="stopname">茵怡花園<span class="sub">往市區方向</span></div>
     <div id="rows-verbena"></div>
-    <div class="stopname second">將軍澳隧道轉車站<span class="sub">往市區方向</span></div>
+  </div>
+  <div class="col right" id="col-interchange">
+    <div class="stopname">將軍澳隧道轉車站<span class="sub">往市區方向</span></div>
     <div id="rows-interchange"></div>
   </div>
-  <div class="col right" id="col-info">
-    <div class="panel" id="stock-panel">
-      <h2>美股<span class="sub">紅升綠跌</span> <span class="sub" id="stock-note"></span></h2>
-      <div id="stock-body">載入中…</div>
-    </div>
+</div>
+
+<div id="stocks">
+  <div class="panel" id="stock-panel">
+    <h2>美股<span class="sub">紅升綠跌</span> <span class="sub" id="stock-note"></span></h2>
+    <div id="stock-body" class="clear">載入中…</div>
   </div>
 </div>
 
