@@ -27,14 +27,12 @@
   /* ---------- top: clock + weather ---------- */
   #top { border-bottom: 2px solid #2c2c2c; padding-bottom: 6px; }
   #clockbox { float: left; width: 42%; }
-  #clock { font-size: 60px; line-height: 1; font-weight: 200; letter-spacing: 1px; color: #fff; }
-  #clock .sec { font-size: 26px; color: #8e8e93; font-weight: 300; }
-  #dateline { font-size: 23px; color: #ffd60a; margin-top: 4px; font-weight: 500; }
-  #lunarline { font-size: 17px; color: #d1d1d6; margin-top: 2px; line-height: 1.35; }
-  #lunarline .hol { color: #ff9f0a; }
+  #clock { font-size: 68px; line-height: 1; font-weight: 200; letter-spacing: 1px; color: #fff; }
+  #clock .sec { font-size: 28px; color: #8e8e93; font-weight: 300; }
+  #dateline { font-size: 24px; color: #ffd60a; margin-top: 5px; font-weight: 500; }
   #weatherbox { float: right; width: 56%; text-align: right; }
   #tempwrap { font-size: 24px; color: #aeaeb2; }
-  #temp { font-size: 54px; line-height: 1; font-weight: 200; color: #fff; }
+  #temp { font-size: 62px; line-height: 1; font-weight: 200; color: #fff; }
   #tempunit { font-size: 32px; color: #aeaeb2; }
   #wxcond { font-size: 22px; color: #64d2ff; font-weight: 500; margin-left: 10px; }
   #wxdetail { font-size: 18px; color: #d1d1d6; margin-top: 5px; line-height: 1.4; }
@@ -47,72 +45,62 @@
     -webkit-border-radius: 10px; border-radius: 10px; line-height: 1.4;
   }
 
-  /* ---------- main columns: buses left, MTR/stocks/news right ---------- */
-  #main { margin-top: 6px; }
-  .col { float: left; width: 49.2%; }
-  .col.right { float: right; }
-  .stopname { font-size: 23px; font-weight: 700; color: #fff; padding: 0 2px 5px 2px; }
-  .stopname.second { margin-top: 10px; }
+  /* ---------- main columns: buses left, stocks right ---------- */
+  #main { margin-top: 8px; }
+  .col { float: left; width: 57%; }
+  .col.right { float: right; width: 41%; }
+  .stopname { font-size: 24px; font-weight: 700; color: #fff; padding: 0 2px 6px 2px; }
+  .stopname.second { margin-top: 12px; }
   .stopname .sub { font-size: 16px; font-weight: 400; color: #8e8e93; margin-left: 8px; }
   .row {
     background: #141416; border: 1px solid #2c2c2e;
     -webkit-border-radius: 12px; border-radius: 12px;
-    padding: 6px 10px; margin-bottom: 5px; min-height: 58px;
+    padding: 8px 12px; margin-bottom: 6px; min-height: 64px;
   }
   .route {
-    float: left; width: 84px; text-align: center;
-    font-size: 28px; font-weight: 800; line-height: 45px; height: 45px;
+    float: left; width: 92px; text-align: center;
+    font-size: 30px; font-weight: 800; line-height: 48px; height: 48px;
     -webkit-border-radius: 9px; border-radius: 9px; color: #fff;
     background: #0a4d8c;
   }
   .route.ctb { background: #b3540a; }
   .dest {
-    float: left; width: 106px; padding: 2px 4px 0 10px;
-    font-size: 17px; line-height: 1.3; color: #e5e5ea; font-weight: 600;
+    float: left; width: 128px; padding: 2px 4px 0 12px;
+    font-size: 19px; line-height: 1.3; color: #e5e5ea; font-weight: 600;
   }
-  .dest .co { display: block; font-size: 13px; color: #8e8e93; font-weight: 400; margin-top: 2px; }
+  .dest .co { display: block; font-size: 14px; color: #8e8e93; font-weight: 400; margin-top: 2px; }
   .etas { float: right; text-align: right; }
   .eta {
-    display: inline-block; vertical-align: top; width: 82px; text-align: center;
+    display: inline-block; vertical-align: top; width: 92px; text-align: center;
     border-left: 1px solid #2c2c2e; padding: 0 2px;
   }
   .eta:first-child { border-left: none; }
-  .eta-min { display: block; font-size: 28px; font-weight: 700; line-height: 1.15; color: #30d158; }
-  .eta-min small { font-size: 16px; font-weight: 500; }
+  .eta-min { display: block; font-size: 32px; font-weight: 700; line-height: 1.15; color: #30d158; }
+  .eta-min small { font-size: 17px; font-weight: 500; }
   .eta-min.soon { color: #ff453a; }
   .eta-min.near { color: #ffd60a; }
-  .eta-time { display: block; font-size: 15px; color: #aeaeb2; margin-top: 1px; }
+  .eta-time { display: block; font-size: 16px; color: #aeaeb2; margin-top: 1px; }
   .eta-rmk { display: block; font-size: 12px; color: #8e8e93; }
   .nodata { font-size: 20px; color: #8e8e93; line-height: 45px; padding-right: 8px; }
   .loading { font-size: 18px; color: #636366; line-height: 45px; padding-right: 8px; }
 
-  /* ---------- MTR + stocks + news (right column) ---------- */
+  /* ---------- US stocks (right column) ---------- */
   .panel {
     background: #101012; border: 1px solid #2c2c2e;
     -webkit-border-radius: 12px; border-radius: 12px;
-    padding: 6px 12px; margin-bottom: 5px;
+    padding: 14px 18px;
   }
-  .panel h2 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 3px; }
-  .panel h2 .sub { font-size: 14px; font-weight: 400; color: #8e8e93; margin-left: 8px; }
-  .ok { color: #30d158; font-weight: 700; }
-  .bad { color: #ff453a; font-weight: 700; }
-  #mtr-body { font-size: 17px; line-height: 1.4; color: #e5e5ea; }
-  #mtr-body b { color: #64d2ff; font-weight: 600; }
-  #mtr-body .min { font-weight: 700; color: #fff; }
-  .stockline { font-size: 19px; line-height: 1.4; color: #e5e5ea; }
-  .stockline .nm { display: inline-block; width: 48px; color: #aeaeb2; font-size: 17px; }
-  .stockline .px { font-weight: 700; color: #fff; }
+  .panel h2 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .panel h2 .sub { font-size: 15px; font-weight: 400; color: #8e8e93; margin-left: 8px; }
+  #stock-body { font-size: 20px; color: #aeaeb2; }
+  .stockblock { padding: 14px 0; border-top: 1px solid #232325; }
+  .stockblock:first-child { border-top: none; padding-top: 6px; }
+  .stockname { font-size: 20px; color: #aeaeb2; font-weight: 600; }
+  .stockpx { font-size: 52px; line-height: 1.15; font-weight: 200; color: #fff; }
+  .stockchg { font-size: 24px; margin-top: 2px; }
   .up { color: #ff453a; font-weight: 700; }
   .down { color: #30d158; font-weight: 700; }
   .flat { color: #aeaeb2; font-weight: 700; }
-
-  /* ---------- news (right column, full headlines) ---------- */
-  .newsitem {
-    font-size: 17px; line-height: 1.4; color: #d1d1d6;
-    padding: 5px 0; border-top: 1px solid #232325;
-  }
-  .newsitem:first-child { border-top: none; padding-top: 2px; }
-  .newsitem .t { color: #64d2ff; font-size: 15px; margin-right: 7px; }
 
   /* ---------- footer ---------- */
   #footer {
@@ -223,28 +211,30 @@
   @media (min-width: 761px) and (max-height: 860px) {
     body { padding-top: 8px; }
     #top { padding-bottom: 4px; }
+    #clock { font-size: 62px; }
+    #temp { font-size: 56px; }
     #warning { font-size: 18px; padding: 5px 12px; margin-top: 6px; }
-    #main { margin-top: 4px; }
-    .stopname { font-size: 20px; padding-bottom: 3px; }
-    .stopname.second { margin-top: 6px; }
+    #main { margin-top: 5px; }
+    .stopname { font-size: 21px; padding-bottom: 4px; }
+    .stopname.second { margin-top: 8px; }
     .stopname .sub { font-size: 14px; }
-    .row { padding: 4px 8px; margin-bottom: 4px; min-height: 46px; }
-    .route { width: 76px; font-size: 24px; line-height: 37px; height: 37px; }
-    .dest { width: 100px; padding-top: 1px; font-size: 15px; line-height: 1.25; }
+    .row { padding: 5px 10px; margin-bottom: 5px; min-height: 54px; }
+    .route { width: 84px; font-size: 26px; line-height: 42px; height: 42px; }
+    .dest { width: 112px; padding-top: 1px; font-size: 16px; line-height: 1.25; }
     .dest .co { font-size: 12px; margin-top: 1px; }
-    .eta { width: 76px; }
-    .eta-min { font-size: 24px; line-height: 1.1; }
-    .eta-min small { font-size: 14px; }
-    .eta-time { font-size: 13px; margin-top: 0; }
-    .nodata { font-size: 17px; line-height: 37px; }
-    .loading { font-size: 16px; line-height: 37px; }
-    .panel { padding: 4px 10px; margin-bottom: 4px; }
-    .panel h2 { font-size: 16px; margin-bottom: 2px; }
-    .panel h2 .sub { font-size: 13px; }
-    #mtr-body { font-size: 15px; line-height: 1.3; }
-    .stockline { font-size: 17px; line-height: 1.3; }
-    .stockline .nm { font-size: 15px; }
-    .newsitem { font-size: 16px; padding: 4px 0; }
+    .eta { width: 84px; }
+    .eta-min { font-size: 27px; line-height: 1.1; }
+    .eta-min small { font-size: 15px; }
+    .eta-time { font-size: 14px; margin-top: 0; }
+    .nodata { font-size: 18px; line-height: 42px; }
+    .loading { font-size: 17px; line-height: 42px; }
+    .panel { padding: 10px 16px; }
+    .panel h2 { font-size: 20px; margin-bottom: 4px; }
+    .panel h2 .sub { font-size: 14px; }
+    .stockblock { padding: 10px 0; }
+    .stockname { font-size: 18px; }
+    .stockpx { font-size: 44px; }
+    .stockchg { font-size: 21px; }
     #footer { margin-top: 5px; padding-top: 5px; }
     .set-panel { margin-top: 12px; padding: 14px 20px 12px 20px; max-height: calc(100% - 24px); }
     .set-panel h2 { font-size: 22px; }
@@ -290,7 +280,6 @@
   <div id="clockbox">
     <div id="clock">--:--<span class="sec">:--</span></div>
     <div id="dateline">載入中…</div>
-    <div id="lunarline"></div>
   </div>
   <div id="weatherbox">
     <div id="tempwrap">將軍澳 <span id="temp">--</span><span id="tempunit">°C</span><span id="wxcond"></span></div>
@@ -308,29 +297,21 @@
     <div id="rows-interchange"></div>
   </div>
   <div class="col right" id="col-info">
-    <div class="panel" id="mtr-panel">
-      <h2>港鐵將軍澳綫<span class="sub">將軍澳站</span> <span id="mtr-status"></span></h2>
-      <div id="mtr-body">載入中…</div>
-    </div>
     <div class="panel" id="stock-panel">
       <h2>美股<span class="sub">紅升綠跌</span> <span class="sub" id="stock-note"></span></h2>
-      <div id="stock-body"><div class="stockline">載入中…</div></div>
-    </div>
-    <div class="panel" id="news-panel">
-      <h2>即時新聞<span class="sub">香港電台 · 本地</span></h2>
-      <div id="news-list"><div class="newsitem">載入中…</div></div>
+      <div id="stock-body">載入中…</div>
     </div>
   </div>
 </div>
 
 <div id="footer" class="clear">
-  <span id="status">巴士及港鐵每 30 秒自動更新</span>
+  <span id="status">巴士每 30 秒自動更新</span>
   <span class="btns">
     <button type="button" id="btn-refresh">立即更新</button>
     <button type="button" id="btn-dim">夜間調暗</button>
     <button type="button" id="btn-settings">設定</button>
   </span>
-  <div id="hint">分享→「加入主畫面」全屏；自動鎖定揀「永不」。黑屏排程撳「設定」調校，黑屏時撳畫面暫著 3 分鐘。來源：天文台、九巴、城巴、港鐵、港台、CNBC。</div>
+  <div id="hint">分享→「加入主畫面」全屏；自動鎖定揀「永不」。黑屏排程撳「設定」調校，黑屏時撳畫面暫著 3 分鐘。來源：天文台、九巴、城巴、CNBC。</div>
 </div>
 
 <div id="blackout">
@@ -408,25 +389,6 @@ var WX_ICON = {
   "80": "大風", "81": "乾燥", "82": "潮濕", "83": "霧", "84": "薄霧",
   "85": "煙霞", "90": "酷熱", "91": "溫暖", "92": "清涼", "93": "寒冷", "94": "潮濕"
 };
-/* Lunar month start dates from Hong Kong Observatory calendar tables (2026-2030). */
-var LUNAR_STARTS = [[20260119,"臘月"],[20260217,"正月"],[20260319,"二月"],[20260417,"三月"],[20260517,"四月"],[20260615,"五月"],[20260714,"六月"],[20260813,"七月"],[20260911,"八月"],[20261010,"九月"],[20261109,"十月"],[20261209,"冬月"],[20270108,"臘月"],[20270206,"正月"],[20270308,"二月"],[20270407,"三月"],[20270506,"四月"],[20270605,"五月"],[20270704,"六月"],[20270802,"七月"],[20270901,"八月"],[20270930,"九月"],[20271029,"十月"],[20271128,"冬月"],[20271228,"臘月"],[20280126,"正月"],[20280225,"二月"],[20280326,"三月"],[20280425,"四月"],[20280524,"五月"],[20280623,"閏五月"],[20280722,"六月"],[20280820,"七月"],[20280919,"八月"],[20281018,"九月"],[20281116,"十月"],[20281216,"冬月"],[20290115,"臘月"],[20290213,"正月"],[20290315,"二月"],[20290414,"三月"],[20290513,"四月"],[20290612,"五月"],[20290711,"六月"],[20290810,"七月"],[20290908,"八月"],[20291008,"九月"],[20291106,"十月"],[20291205,"冬月"],[20300104,"臘月"],[20300203,"正月"],[20300304,"二月"],[20300403,"三月"],[20300502,"四月"],[20300601,"五月"],[20300701,"六月"],[20300730,"七月"],[20300829,"八月"],[20300927,"九月"],[20301027,"十月"],[20301125,"冬月"],[20301225,"臘月"]];
-var LUNAR_YEAR = { "2025": "乙巳蛇年", "2026": "丙午馬年", "2027": "丁未羊年",
-                   "2028": "戊申猴年", "2029": "己酉雞年", "2030": "庚戌狗年" };
-var LUNAR_DAY = ["", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
-  "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
-  "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"];
-/* Hong Kong general holidays 2027 (GovHK gazetted list), plus year-end anchors. */
-var HOLIDAYS = [
-  [20261225, "聖誕節"], [20261226, "聖誕節後第一個周日"],
-  [20270101, "一月一日"], [20270206, "農曆年初一"], [20270208, "農曆年初三"],
-  [20270209, "農曆年初四"], [20270326, "耶穌受難節"], [20270327, "耶穌受難節翌日"],
-  [20270329, "復活節星期一"], [20270405, "清明節"], [20270501, "勞動節"],
-  [20270513, "佛誕"], [20270609, "端午節"], [20270701, "香港特別行政區成立紀念日"],
-  [20270916, "中秋節翌日"], [20271001, "國慶日"], [20271008, "重陽節"],
-  [20271225, "聖誕節"], [20271227, "聖誕節後第一個周日"], [20280101, "一月一日"]
-];
-var MTR_DEST = { "NOP": "北角", "POA": "寶琳", "LHP": "康城", "TKO": "將軍澳",
-                 "YAT": "油塘", "QUB": "鰂魚涌", "TIK": "調景嶺", "HAH": "坑口" };
 var AQHI_RISK = { "Low": "低", "Moderate": "中", "High": "高", "Very High": "甚高", "Serious": "嚴重" };
 
 function $(id) { return document.getElementById(id); }
@@ -463,36 +425,8 @@ function parseISO(s) {
 }
 function hhmm(d) { return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
 function dayKey(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
-function keyToUTC(k) { return Date.UTC(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100); }
 
-/* ---------------- clock, lunar, holiday ---------------- */
-function lunarText(now) {
-  var today = dayKey(now), i, cur = null, yearStart = null;
-  for (i = 0; i < LUNAR_STARTS.length; i++) {
-    if (LUNAR_STARTS[i][0] > today) { break; }
-    cur = LUNAR_STARTS[i];
-    if (cur[1] === "正月") { yearStart = cur[0]; }
-  }
-  if (!cur) { return ""; }
-  var dayNum = Math.round((keyToUTC(today) - keyToUTC(cur[0])) / 86400000) + 1;
-  if (dayNum < 1 || dayNum > 30) { return ""; }
-  var yearLabel = "";
-  if (yearStart) { yearLabel = LUNAR_YEAR[String(Math.floor(yearStart / 10000))] || ""; }
-  else { yearLabel = LUNAR_YEAR["2025"]; }
-  return "農曆" + cur[1] + LUNAR_DAY[dayNum] + (yearLabel ? " · " + yearLabel : "");
-}
-function holidayText(now) {
-  var today = dayKey(now), i, diff;
-  for (i = 0; i < HOLIDAYS.length; i++) {
-    if (HOLIDAYS[i][0] < today) { continue; }
-    diff = Math.round((keyToUTC(HOLIDAYS[i][0]) - keyToUTC(today)) / 86400000);
-    if (diff === 0) { return "今日公眾假期：" + HOLIDAYS[i][1]; }
-    var m = Math.floor(HOLIDAYS[i][0] / 100) % 100, d = HOLIDAYS[i][0] % 100;
-    if (diff === 1) { return "明日公眾假期：" + HOLIDAYS[i][1] + "（" + m + "月" + d + "日）"; }
-    return "下一個公眾假期：" + HOLIDAYS[i][1] + "（" + m + "月" + d + "日）· 仲有 " + diff + " 日";
-  }
-  return "";
-}
+/* ---------------- clock ---------------- */
 var lastDateKey = 0;
 function tickClock() {
   var now = new Date();
@@ -502,10 +436,6 @@ function tickClock() {
     lastDateKey = dayKey(now);
     $("dateline").textContent = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" +
       now.getDate() + "日 " + WEEK[now.getDay()];
-    var lunar = lunarText(now), hol = holidayText(now);
-    $("lunarline").innerHTML = esc(lunar) +
-      (lunar && hol ? "<br />" : "") +
-      (hol ? '<span class="hol">' + esc(hol) + "</span>" : "");
   }
   checkBlackout();
 }
@@ -535,7 +465,6 @@ function loadWeather() {
       var temp = d.temperature ? findPlace(d.temperature.data, ["將軍澳", "西貢"]) : null;
       var rain = d.rainfall ? findPlace(d.rainfall.data, ["西貢"]) : null;
       var hum = d.humidity && d.humidity.data && d.humidity.data.length ? d.humidity.data[0] : null;
-      var uv = d.uvindex && d.uvindex.data && d.uvindex.data.length ? d.uvindex.data[0] : null;
       if (temp) { $("temp").textContent = temp.value; }
       if (d.icon && d.icon.length && WX_ICON[String(d.icon[0])]) {
         $("wxcond").textContent = WX_ICON[String(d.icon[0])];
@@ -544,11 +473,6 @@ function loadWeather() {
       if (hum) { wxParts.push("濕度 <b>" + esc(hum.value) + "%</b>"); }
       if (rain) {
         wxParts.push("西貢雨量 <b>" + esc(rain.max != null ? rain.max : 0) + " 毫米</b>");
-      }
-      if (uv && uv.value != null && uv.value !== "") {
-        wxParts.push("紫外線 <b>" + esc(uv.value) + (uv.desc ? "（" + esc(uv.desc) + "）" : "") + "</b>");
-      } else {
-        wxParts.push("紫外線 <b>—</b>");
       }
       renderWxDetail(wxParts);
       var warn = d.warningMessage;
@@ -566,22 +490,20 @@ function loadWeather() {
     function (d) {
       if (!d.weatherForecast || !d.weatherForecast.length) { return; }
       var todayKey = "" + dayKey(new Date());
-      var lines = [], i, f, label;
-      for (i = 0; i < d.weatherForecast.length && lines.length < 2; i++) {
+      var lines = [], i, f;
+      for (i = 0; i < d.weatherForecast.length && lines.length < 1; i++) {
         f = d.weatherForecast[i];
-        if (f.forecastDate < todayKey) { continue; }
-        label = (f.forecastDate === todayKey) ? "今日" :
-          (lines.length === 0 && i === 0) ? "明日" : (f.week || "");
+        if (f.forecastDate !== todayKey) { continue; }
         var range = "";
         if (f.forecastMintemp && f.forecastMaxtemp) {
           range = f.forecastMintemp.value + "–" + f.forecastMaxtemp.value + "°C";
         }
         var desc = f.forecastWeather || "";
         if (desc.length > 24) { desc = desc.substring(0, 24) + "…"; }
-        lines.push("<b>" + esc(label) + " " + esc(range) + "</b> " + esc(desc) +
+        lines.push("<b>今日 " + esc(range) + "</b> " + esc(desc) +
           (f.PSR ? "（降雨" + esc(f.PSR) + "）" : ""));
       }
-      if (lines.length) { $("forecast").innerHTML = lines.join("<br />"); }
+      if (lines.length) { $("forecast").innerHTML = lines[0]; }
     },
     function () { /* keep last good forecast */ });
 
@@ -688,37 +610,7 @@ function busDone() {
   var now = new Date();
   $("status").textContent = busFailed >= ROUTES.length
     ? "網絡連接失敗，" + hhmm(now) + " 將於 30 秒後再試"
-    : "巴士及港鐵更新於 " + hhmm(now) + ":" + pad(now.getSeconds()) + " · 每 30 秒自動更新";
-}
-
-/* ---------------- MTR Tseung Kwan O line ---------------- */
-function mtrLine(trains, showDest) {
-  if (!trains || !trains.length) { return "未有班次資料"; }
-  var parts = [], i, t, mins;
-  for (i = 0; i < trains.length && parts.length < 3; i++) {
-    t = trains[i];
-    if (t.valid && t.valid !== "Y") { continue; }
-    mins = parseInt(t.ttnt, 10);
-    var label = isNaN(mins) ? "" : (mins <= 0 ? "即到" : mins + " 分");
-    parts.push((showDest ? esc(MTR_DEST[t.dest] || t.dest) + " " : "") +
-      '<span class="min">' + label + "</span>");
-  }
-  return parts.length ? parts.join(" · ") : "未有班次資料";
-}
-function loadMTR() {
-  getJSON("https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TKL&sta=TKO&_=" + new Date().getTime(),
-    function (d) {
-      var st = $("mtr-status");
-      if (d.isdelay === "Y") { st.innerHTML = '<span class="bad">服務延誤</span>'; }
-      else if (d.status === 1) { st.innerHTML = '<span class="ok">服務正常</span>'; }
-      else { st.innerHTML = '<span class="bad">' + esc(d.message || "服務受阻") + "</span>"; }
-      var data = d.data && d.data["TKL-TKO"];
-      if (!data) { $("mtr-body").textContent = "未有班次資料"; return; }
-      $("mtr-body").innerHTML =
-        "<b>往北角</b>（2 號月台）" + mtrLine(data.DOWN, false) + "<br />" +
-        "<b>往寶琳／康城</b>（1 號月台）" + mtrLine(data.UP, true);
-    },
-    function () { /* keep last MTR info */ });
+    : "巴士更新於 " + hhmm(now) + ":" + pad(now.getSeconds()) + " · 每 30 秒自動更新";
 }
 
 /* ---------------- US stocks (Dow + Nasdaq) ---------------- */
@@ -755,9 +647,10 @@ function loadStocks() {
           (chg > 0 ? "+" : "") + chg.toFixed(2);
         var pct = String(q.change_pct || "");
         if (pct && pct.charAt(0) !== "-" && pct.charAt(0) !== "+" && chg > 0) { pct = "+" + pct; }
-        html += '<div class="stockline"><span class="nm">' + names[q.symbol] + '</span>' +
-          '<span class="px">' + esc(q.last) + '</span> ' +
-          '<span class="' + cls + '">' + arrow + " " + esc(chgText) + " (" + esc(pct) + ")</span></div>";
+        html += '<div class="stockblock"><div class="stockname">' + names[q.symbol] + "</div>" +
+          '<div class="stockpx">' + esc(q.last) + "</div>" +
+          '<div class="stockchg ' + cls + '">' + arrow + " " + esc(chgText) +
+          " (" + esc(pct) + ")</div></div>";
         if (q.last_time) { lastDate = q.last_time; }
       }
       if (html) { $("stock-body").innerHTML = html; }
@@ -772,32 +665,6 @@ function loadStocks() {
     function () { /* keep last quotes */ });
 }
 
-/* ---------------- news (RTHK via rss2json) ---------------- */
-function loadNews() {
-  /* Exact URL only: extra params make rss2json treat it as a new feed and rate-limit. */
-  getJSON("https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Frthk.hk%2Frthk%2Fnews%2Frss%2Fc_expressnews_clocal.xml",
-    function (d) {
-      if (!d || d.status !== "ok" || !d.items || !d.items.length) { return; }
-      var html = "", i, item, m, when, timeText;
-      var today = dayKey(new Date());
-      for (i = 0; i < d.items.length && i < 6; i++) {
-        item = d.items[i];
-        timeText = "";
-        m = String(item.pubDate || "").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
-        if (m) {
-          /* rss2json pubDate is UTC; convert to Hong Kong time. */
-          when = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]));
-          timeText = (dayKey(when) === today) ? hhmm(when) :
-            (when.getMonth() + 1) + "/" + when.getDate() + " " + hhmm(when);
-        }
-        html += '<div class="newsitem"><span class="t">' + esc(timeText) + "</span>" +
-          esc(item.title) + "</div>";
-      }
-      if (html) { $("news-list").innerHTML = html; }
-    },
-    function () { /* keep last headlines */ });
-}
-
 /* ---------------- blackout schedule + settings ---------------- */
 /* Default: Mon-Fri 06:20 on, 07:00 black. Stored per-device in localStorage. */
 var SCHEDULE_KEY = "home-dashboard-schedule-v1";
@@ -808,7 +675,7 @@ var DAY_SHORT = ["日", "一", "二", "三", "四", "五", "六"];
 var schedule = loadSchedule();
 var wakeUntil = 0, wakeKind = "temp";
 var settingsOpen = false, blackedOut = false;
-var lastLoad = { weather: 0, stocks: 0, news: 0 };
+var lastLoad = { weather: 0, stocks: 0 };
 
 function defaultSchedule() {
   return { days: [false, true, true, true, true, true, false], on: "06:20", off: "07:00" };
@@ -900,11 +767,10 @@ function setBodyClass(name, on) {
   document.body.className = out.join(" ");
 }
 function refreshAll(force) {
-  loadBuses(); loadMTR();
+  loadBuses();
   var t = new Date().getTime();
   if (force || t - lastLoad.weather > 300000) { loadWeather(); lastLoad.weather = t; }
   if (force || t - lastLoad.stocks > 120000) { loadStocks(); lastLoad.stocks = t; }
-  if (force || t - lastLoad.news > 300000) { loadNews(); lastLoad.news = t; }
 }
 function checkBlackout() {
   var now = new Date(), t = now.getTime();
@@ -1060,14 +926,14 @@ tickClock();
 refreshAll(true);
 setInterval(tickClock, 1000);
 /* Data refresh pauses while blacked out to save power; waking refreshes at once. */
-setInterval(function () { if (!blackedOut) { loadBuses(); loadMTR(); } }, 30000);
+setInterval(function () { if (!blackedOut) { loadBuses(); } }, 30000);
 setInterval(function () {
   if (!blackedOut) { loadStocks(); lastLoad.stocks = new Date().getTime(); }
 }, 300000);
 setInterval(function () {
   if (!blackedOut) {
-    loadWeather(); loadNews();
-    lastLoad.weather = lastLoad.news = new Date().getTime();
+    loadWeather();
+    lastLoad.weather = new Date().getTime();
   }
 }, 600000);
 if (document.addEventListener) {
